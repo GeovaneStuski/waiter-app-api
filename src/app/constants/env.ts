@@ -1,6 +1,15 @@
 export const env = {
   JWT_SECRET: process.env.JWT_SECRET ?? '',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN ?? '1d',
+  JWT_REFRESH_SECRET: process.env.JWT_REFRESH_SECRET ?? '',
+  JWT_REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN ?? '7d',
+  MONGO_HOST: process.env.MONGO_HOST ?? 'localhost',
+  MONGO_PORT: process.env.MONGO_PORT ?? '27017',
+  MONGO_DB: process.env.MONGO_DB ?? '',
   MONGO_INITDB_ROOT_USERNAME: process.env.MONGO_INITDB_ROOT_USERNAME ?? '',
   MONGO_INITDB_ROOT_PASSWORD: process.env.MONGO_INITDB_ROOT_PASSWORD ?? '',
+  INITIAL_USER_NAME: process.env.INITIAL_USER_NAME ?? '',
+  INITIAL_USER_EMAIL: process.env.INITIAL_USER_EMAIL ?? '',
+  INITIAL_USER_PASSWORD: process.env.INITIAL_USER_PASSWORD ?? '',
+  INITIAL_USER_ROLE: process.env.INITIAL_USER_ROLE ?? 'staff',
 };

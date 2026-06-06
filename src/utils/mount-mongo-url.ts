@@ -1,7 +1,23 @@
-export function moundMongoUrl(user?: string, password?: string): string {
+interface MountMongoUrlInput {
+  user?: string;
+  password?: string;
+  host?: string;
+  port?: string;
+  database?: string;
+}
+
+export function moundMongoUrl({
+  user,
+  password,
+  host = 'localhost',
+  port = '27017',
+  database,
+}: MountMongoUrlInput): string {
   if (!user || !password) {
-    throw Error('Está faltando algum parametro!');
+    throw new Error('Missing mongo credentials');
   }
 
-  return `mongodb://${user}:${password}@localhost:27017`;
+  const databasePath = database ? `/${database}` : '';
+
+  return `mongodb://${user}:${password}@${host}:${port}${databasePath}?authSource=admin`;
 }

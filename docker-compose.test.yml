@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  mongodb_test:
+    image: mongo:7
+    container_name: waiterapp_mongo_test
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: test_root
+      MONGO_INITDB_ROOT_PASSWORD: test_password

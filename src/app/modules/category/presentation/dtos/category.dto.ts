@@ -1,0 +1,17 @@
+import { IsString } from 'class-validator';
+
+export class CreateCategoryDto {
+  @IsString()
+  name: string;
+
+  @IsString()
+  icon: string;
+}
+
+export class UpdateCategoryDto {
+  @IsString()
+  name: string;
+
+  @IsString()
+  icon: string;
+}
